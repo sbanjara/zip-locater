@@ -1,0 +1,309 @@
+:root {
+  color: #17202a;
+  background: #eef2f0;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-synthesis: none;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --panel: rgba(255, 255, 255, 0.94);
+  --ink: #17202a;
+  --muted: #64717f;
+  --border: #d9dfdf;
+  --field: #f8faf9;
+  --green: #176b5d;
+  --green-dark: #0f4f45;
+  --red: #e11939;
+  --shadow: 0 22px 55px rgba(16, 24, 40, 0.24);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+  padding: 0;
+}
+
+.map-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #1c2931;
+}
+
+.world-map {
+  width: 100%;
+  height: 100vh;
+  background: #24313a;
+}
+
+.map-overlay {
+  position: absolute;
+  z-index: 500;
+  top: 16px;
+  left: 16px;
+  display: grid;
+  width: min(360px, calc(100vw - 32px));
+  gap: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  backdrop-filter: blur(18px);
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--green);
+  font-size: 0.76rem;
+  font-weight: 850;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 4vw, 2rem);
+  line-height: 1.08;
+}
+
+.map-stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 2px 12px;
+  border: 1px solid #dfe5e4;
+  border-radius: 8px;
+  background: #fbfcfc;
+  padding: 13px;
+}
+
+.map-stats span,
+.map-stats small,
+.active-summary span {
+  color: var(--muted);
+}
+
+.map-stats strong {
+  grid-row: span 2;
+  font-size: 2.1rem;
+  line-height: 0.95;
+}
+
+.active-summary {
+  display: grid;
+  gap: 2px;
+  border-left: 3px solid var(--red);
+  padding-left: 10px;
+}
+
+.active-summary strong {
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.form-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  border-radius: 8px;
+  background: var(--green);
+  color: #ffffff;
+  font-weight: 850;
+  text-decoration: none;
+  transition:
+    background 150ms ease,
+    transform 150ms ease;
+}
+
+.form-link:hover {
+  background: var(--green-dark);
+  transform: translateY(-1px);
+}
+
+.form-shell {
+  display: grid;
+  min-height: 100vh;
+  align-items: center;
+  justify-items: center;
+  background:
+    linear-gradient(rgba(12, 23, 28, 0.42), rgba(12, 23, 28, 0.42)),
+    url("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/2/1/1");
+  background-color: #1c2931;
+  background-position: center;
+  background-size: cover;
+  padding: 18px;
+}
+
+.entry-form {
+  display: grid;
+  width: min(390px, 100%);
+  gap: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  backdrop-filter: blur(18px);
+}
+
+.entry-form label {
+  display: grid;
+  gap: 7px;
+}
+
+.entry-form label span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.entry-form input,
+.entry-form select {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--field);
+  color: var(--ink);
+  outline: none;
+  padding: 0 12px;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.entry-form input:focus,
+.entry-form select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(23, 107, 93, 0.16);
+}
+
+.red-point-icon {
+  background: transparent;
+  border: 0;
+}
+
+.red-point {
+  position: relative;
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 7px;
+  border: 3px solid #ffffff;
+  border-radius: 999px;
+  background: var(--red);
+  box-shadow: 0 7px 16px rgba(124, 14, 30, 0.45);
+}
+
+.red-point::before {
+  position: absolute;
+  inset: -12px;
+  border: 2px solid rgba(225, 25, 57, 0.42);
+  border-radius: inherit;
+  animation: point-pulse 1.8s ease-out infinite;
+  content: "";
+}
+
+.red-point.is-active {
+  width: 20px;
+  height: 20px;
+  margin: 5px;
+}
+
+.marker-popup {
+  display: grid;
+  min-width: 130px;
+  gap: 2px;
+}
+
+.marker-popup strong {
+  color: var(--ink);
+  font-size: 0.98rem;
+}
+
+.marker-popup span,
+.marker-popup small {
+  color: var(--muted);
+}
+
+.leaflet-control-zoom {
+  overflow: hidden;
+  border: 0 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 10px 24px rgba(16, 24, 40, 0.25);
+}
+
+.leaflet-control-zoom a {
+  color: var(--ink) !important;
+}
+
+.leaflet-control-attribution {
+  border-top-right-radius: 8px;
+  background: rgba(255, 255, 255, 0.75) !important;
+}
+
+@keyframes point-pulse {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.45);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@media (max-width: 620px) {
+  .map-overlay {
+    top: auto;
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    width: auto;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .map-overlay h1 {
+    font-size: 1.35rem;
+  }
+
+  .map-stats {
+    grid-template-columns: 1fr auto;
+    padding: 10px;
+  }
+}
